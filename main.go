@@ -25,12 +25,18 @@ func contactPage(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, "static/contact.html")
 }
 
+func socialMediaPage(w http.ResponseWriter, r *http.Request) {
+	// Render the social media html page
+	http.ServeFile(w, r, "static/socialmedia.html")
+}	
+
 func main() {
 
 	http.HandleFunc("/home", homePage)
 	http.HandleFunc("/courses", coursePage)
 	http.HandleFunc("/about", aboutPage)
 	http.HandleFunc("/contact", contactPage)
+	http.HandleFunc("/socialmedia", socialMediaPage)
 
 	err := http.ListenAndServe("0.0.0.0:8080", nil)
 	if err != nil {
